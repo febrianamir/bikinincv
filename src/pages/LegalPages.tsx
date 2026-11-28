@@ -8,7 +8,7 @@ interface LegalDoc {
   sections: { heading: string; paragraphs?: string[]; items?: string[] }[]
 }
 
-const CONTACT = "bikinincv.project@gmail.com"
+const CONTACT = "febrianamir.work@gmail.com"
 
 const PRIVACY: Record<Locale, LegalDoc> = {
   en: {

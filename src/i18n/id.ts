@@ -37,6 +37,7 @@ export const id: Dictionary = {
     tagline:
       "Pembuat CV gratis. CV kamu tersimpan di browser ini dan tidak pernah diunggah ke mana pun.",
     rights: "BikininCV",
+    madeBy: "Dibuat oleh",
   },
   landing: {
     reassurance:

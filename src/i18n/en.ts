@@ -35,6 +35,7 @@ export const en = {
     tagline:
       "A free CV maker. Your CVs are saved in this browser and never uploaded anywhere.",
     rights: "BikininCV",
+    madeBy: "Made by",
   },
   landing: {
     reassurance: "Free, no sign-up. Your data never leaves your device.",

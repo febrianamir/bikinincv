@@ -25,8 +25,21 @@ export function SiteFooter() {
           </Link>
         </nav>
       </div>
-      <div className="mx-auto max-w-6xl px-4 pb-8 text-xs text-muted-foreground sm:px-6">
-        © {new Date().getFullYear()} {t.footer.rights}
+      <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-4 pb-8 text-xs text-muted-foreground sm:px-6">
+        <span>
+          © {new Date().getFullYear()} {t.footer.rights}
+        </span>
+        <span>
+          {t.footer.madeBy}{" "}
+          <a
+            href="https://febrianamir.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-foreground underline-offset-4 hover:underline"
+          >
+            Febrian Amir
+          </a>
+        </span>
       </div>
     </footer>
   )

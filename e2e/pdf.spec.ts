@@ -92,6 +92,33 @@ test("both columns of a two-column CV continue onto page 2", async ({
     expect(all.split(`Position ${i} `).length - 1).toBe(1)
 })
 
+test("a section ending near the page bottom stays on its page", async ({
+  page,
+}) => {
+  // With these lengths Experience ends just above the bottom of page 1. It
+  // used to jump to page 2 whole, because react-pdf counted the gap below it.
+  const resume = makeResume({
+    sample: true,
+    templateId: 2, // one column
+    edit: (data) => {
+      data.summary.text = Array(8)
+        .fill("Experienced coordinator running operations across branches.")
+        .join(" ")
+      data.experience.experiences[0].description = Array.from(
+        { length: 24 },
+        (_, i) => `- Bullet point number ${i + 1} describing an achievement.`
+      ).join("\n")
+    },
+  })
+  await seedResumes(page, [resume])
+  await page.goto(`#/cv/${resume.id}`)
+  await waitForPreview(page)
+
+  const { pages } = await downloadPdf(page)
+  expect(pages[0]).toContain("EXPERIENCE")
+  expect(pages[0]).toContain("Bullet point number 24 ")
+})
+
 test("hidden sections are left out of the PDF", async ({ page }) => {
   const resume = makeResume({
     sample: true,

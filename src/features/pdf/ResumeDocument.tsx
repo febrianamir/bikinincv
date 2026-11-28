@@ -91,6 +91,11 @@ export function ResumeDocument({ resume }: { resume: Resume }) {
               key={column.id}
               style={{
                 width: style.layout_config.column_widths[idx] ?? "100%",
+                // Space sections with a gap, not a margin on each section:
+                // react-pdf counts a block's bottom margin when deciding if it
+                // fits, so a section ending near the page bottom would be
+                // moved whole to the next page instead of splitting there.
+                rowGap: theme.sectionGap,
               }}
             >
               {column.items.map((item) => (
@@ -333,7 +338,7 @@ function Section({
   if (entries.length === 0) return null
   const [lead, ...rest] = entries
   return (
-    <View style={{ marginBottom: theme.sectionGap }}>
+    <View>
       <View wrap={false}>
         <Text
           style={{

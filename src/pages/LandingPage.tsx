@@ -21,6 +21,7 @@ import {
   templateThumbnailUrl,
 } from "@/features/resume/templates"
 import { useI18n } from "@/i18n"
+import { scrollToSection } from "@/lib/scroll"
 
 const FEATURE_ICONS = [
   FileCheck2Icon,
@@ -54,10 +55,10 @@ export function LandingPage() {
               <Button
                 size="lg"
                 variant="outline"
-                asChild
                 className="h-11 px-5 text-base"
+                onClick={() => scrollToSection("templates")}
               >
-                <a href="#templates">{l.ctaSecondary}</a>
+                {l.ctaSecondary}
               </Button>
             </div>
             <p className="text-sm text-muted-foreground">{l.reassurance}</p>
@@ -110,7 +111,8 @@ export function LandingPage() {
 
       <section
         id="templates"
-        className="mx-auto max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6"
+        tabIndex={-1}
+        className="mx-auto max-w-6xl scroll-mt-16 px-4 py-20 outline-none sm:px-6"
       >
         <div className="flex flex-col gap-2">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">

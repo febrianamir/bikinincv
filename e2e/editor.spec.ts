@@ -115,6 +115,52 @@ test("changes layout and moves sections between columns", async ({ page }) => {
   )
 })
 
+test("moves the sidebar between left and right, keeping its sections", async ({
+  page,
+}) => {
+  const errors: string[] = []
+  page.on("pageerror", (err) => errors.push(err.message))
+  const resume = makeResume({ sample: true, templateId: 1 }) // sidebar left
+  await seedResumes(page, [resume])
+  await page.goto(`#/cv/${resume.id}`)
+  await waitForPreview(page)
+  await page.getByRole("tab", { name: "Design" }).click()
+
+  const board = page.getByTestId("section-board")
+  const column = (n: number) =>
+    board.getByRole("list", { name: `Column ${n}` }).locator("[data-section]")
+  // A custom arrangement: Languages moved out of the sidebar.
+  await page
+    .getByRole("button", { name: "Move to Column 2: Languages" })
+    .click()
+  await expect(column(1)).toHaveCount(2)
+
+  const right = page.getByRole("radio", {
+    name: "Two Columns, Sidebar on the Right",
+  })
+  await right.click()
+  await expect(right).toBeChecked()
+  // The sidebar's two sections are now in the right-hand column.
+  await expect(column(1)).toHaveCount(4)
+  await expect(column(2)).toHaveCount(2)
+  await expect(column(2).first()).toHaveAttribute("data-section", "summary")
+
+  const left = page.getByRole("radio", {
+    name: "Two Columns, Sidebar on the Left",
+  })
+  await left.click()
+  await expect(left).toBeChecked()
+  await expect(column(1)).toHaveCount(2)
+  await expect(column(1).first()).toHaveAttribute("data-section", "summary")
+
+  await waitForSaved(page)
+  const stored = (await readStoredResumes(page))[resume.id].data.resume_style
+    .layout_config
+  expect(stored.column_widths).toEqual(["35%", "58%"])
+  expect(stored.columns.map((c) => c.items.length)).toEqual([2, 4])
+  expect(errors).toEqual([])
+})
+
 test("switching templates keeps content and tracks customization", async ({
   page,
 }) => {

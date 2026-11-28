@@ -105,22 +105,36 @@ export function detectLayoutPreset(
 }
 
 /**
- * Switches the column structure to a preset while keeping the user's section
- * order: sections are distributed into the preset's columns in the order they
- * currently appear.
+ * Switches the column structure to a preset.
+ *
+ * Between the two sidebar layouts, the columns trade places, so the user's
+ * sidebar sections stay in the narrow column as it moves to the other side.
+ * Changing the number of columns starts from the preset's own arrangement.
+ *
+ * `current` may be an immer draft, which `structuredClone` can't copy, so the
+ * columns are copied by hand.
  */
 export function applyLayoutPreset(
   current: LayoutConfig,
   preset: LayoutPresetId
 ): LayoutConfig {
-  const target = structuredClone(LAYOUT_PRESETS[preset])
-  if (target.columns.length === current.columns.length) {
+  const target = LAYOUT_PRESETS[preset]
+  const from = detectLayoutPreset(current)
+  if (
+    from !== null &&
+    from !== preset &&
+    from !== "oneColumn" &&
+    preset !== "oneColumn"
+  ) {
     return {
-      columns: structuredClone(current.columns),
-      column_widths: target.column_widths,
+      columns: [...current.columns].reverse().map((column, i) => ({
+        id: i + 1,
+        items: column.items.map((item) => ({ ...item })),
+      })),
+      column_widths: [...target.column_widths],
     }
   }
-  return target
+  return structuredClone(target)
 }
 
 export type DescriptionBlock =

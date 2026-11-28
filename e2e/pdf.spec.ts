@@ -48,7 +48,7 @@ test("fixed PDF words follow the CV language", async ({ page }) => {
 
   await page.getByRole("tab", { name: "Design" }).click()
   await page
-    .getByRole("radiogroup", { name: "CV language" })
+    .getByRole("radiogroup", { name: "CV Language" })
     .getByRole("radio", { name: "English" })
     .click()
   ;({ pages } = await downloadPdf(page))

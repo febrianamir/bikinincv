@@ -17,7 +17,7 @@ test("creates a CV from a template and lists it", async ({ page }) => {
   await expect(page.getByText("No CVs yet")).toBeVisible()
 
   await page.getByRole("button", { name: "New CV" }).first().click()
-  const dialog = page.getByRole("dialog", { name: "Choose a template" })
+  const dialog = page.getByRole("dialog", { name: "Choose a Template" })
   await dialog.getByRole("radio", { name: "Template 3" }).click()
   await expect(
     dialog.getByRole("radio", { name: "Template 3" })
@@ -26,7 +26,7 @@ test("creates a CV from a template and lists it", async ({ page }) => {
 
   await expect(page).toHaveURL(/#\/cv\/[\w-]+$/)
   await waitForPreview(page)
-  await expect(page.getByRole("textbox", { name: "CV name" })).toHaveValue(
+  await expect(page.getByRole("textbox", { name: "CV Name" })).toHaveValue(
     "Untitled CV"
   )
 
@@ -44,7 +44,7 @@ test("landing page template link preselects that template", async ({
 }) => {
   await page.goto("/")
   await page.getByRole("link", { name: /Template 4/ }).click()
-  const dialog = page.getByRole("dialog", { name: "Choose a template" })
+  const dialog = page.getByRole("dialog", { name: "Choose a Template" })
   await expect(
     dialog.getByRole("radio", { name: "Template 4" })
   ).toHaveAttribute("aria-checked", "true")
@@ -94,7 +94,7 @@ test("renames, duplicates and deletes CVs, and changes survive a reload", async 
 
 test("shows a not-found state for unknown CV ids", async ({ page }) => {
   await page.goto("#/cv/does-not-exist")
-  await expect(page.getByText("CV not found")).toBeVisible()
+  await expect(page.getByText("CV Not Found")).toBeVisible()
   await page.getByRole("link", { name: "Back to My CVs" }).click()
   await expect(page).toHaveURL(/#\/cv$/)
 })

@@ -20,12 +20,12 @@ test("edits content and keeps it after a reload", async ({ page }) => {
   await page.goto(`#/cv/${resume.id}`)
   await waitForPreview(page)
 
-  await page.getByLabel("Full name").fill("Siti Rahmawati")
-  await page.getByLabel("Job title").fill("Product Designer")
+  await page.getByLabel("Full Name").fill("Siti Rahmawati")
+  await page.getByLabel("Job Title").fill("Product Designer")
   await page.getByLabel("Email").fill("siti@example.com")
 
   await page.getByRole("button", { name: "Experience", exact: true }).click()
-  await page.getByRole("button", { name: "Add experience" }).click()
+  await page.getByRole("button", { name: "Add Experience" }).click()
   const list = page.getByTestId("experience-list")
   await list.getByLabel("Position").fill("Senior Designer")
   await list.getByLabel("Company").fill("PT Kreatif")
@@ -40,7 +40,7 @@ test("edits content and keeps it after a reload", async ({ page }) => {
   await page.reload()
   await waitForPreview(page)
 
-  await expect(page.getByLabel("Full name")).toHaveValue("Siti Rahmawati")
+  await expect(page.getByLabel("Full Name")).toHaveValue("Siti Rahmawati")
   await page.getByRole("button", { name: "Experience", exact: true }).click()
   await expect(
     page.getByTestId("experience-list").getByLabel("Position")
@@ -50,7 +50,7 @@ test("edits content and keeps it after a reload", async ({ page }) => {
   ).toBeChecked()
   // While "current" is checked, the end date field is not shown.
   await expect(
-    page.getByTestId("experience-list").getByLabel("End date")
+    page.getByTestId("experience-list").getByLabel("End Date")
   ).toHaveCount(0)
 })
 
@@ -60,10 +60,10 @@ test("hides a section and marks it in the form", async ({ page }) => {
   await page.goto(`#/cv/${resume.id}`)
   await waitForPreview(page)
 
-  await page.getByRole("button", { name: "Professional summary" }).click()
+  await page.getByRole("button", { name: "Professional Summary" }).click()
   await page.getByRole("switch", { name: "Show in CV" }).first().click()
   await expect(
-    page.getByRole("button", { name: /Professional summary.*Hidden from CV/ })
+    page.getByRole("button", { name: /Professional Summary.*Hidden from CV/ })
   ).toBeVisible()
 
   await waitForSaved(page)
@@ -97,13 +97,13 @@ test("changes layout and moves sections between columns", async ({ page }) => {
 
   const board = page.getByTestId("section-board")
   await page
-    .getByRole("button", { name: "Move to column 2: Languages" })
+    .getByRole("button", { name: "Move to Column 2: Languages" })
     .click()
   await expect(
     board.getByRole("list", { name: "Column 2" }).locator("[data-section]")
   ).toHaveCount(4)
 
-  await page.getByRole("radio", { name: "One column" }).click()
+  await page.getByRole("radio", { name: "One Column" }).click()
   await expect(board.getByRole("list")).toHaveCount(1)
   await expect(board.locator("[data-section]")).toHaveCount(6)
 
@@ -124,10 +124,10 @@ test("switching templates keeps content and tracks customization", async ({
   await waitForPreview(page)
   await page.getByRole("tab", { name: "Design" }).click()
 
-  await page.getByRole("button", { name: "Change template" }).click()
-  const dialog = page.getByRole("dialog", { name: "Choose a template" })
+  await page.getByRole("button", { name: "Change Template" }).click()
+  const dialog = page.getByRole("dialog", { name: "Choose a Template" })
   await dialog.getByRole("radio", { name: "Template 5" }).click()
-  await dialog.getByRole("button", { name: "Apply template" }).click()
+  await dialog.getByRole("button", { name: "Apply Template" }).click()
 
   await expect(page.getByText("Template 5", { exact: true })).toBeVisible()
   await expect(page.getByText("Customized")).toHaveCount(0)
@@ -135,7 +135,7 @@ test("switching templates keeps content and tracks customization", async ({
   // Changing a design setting marks the CV as customized; reset clears it.
   await page.getByRole("radio", { name: "Dotted" }).click()
   await expect(page.getByText("Customized")).toBeVisible()
-  await page.getByRole("button", { name: "Reset design" }).click()
+  await page.getByRole("button", { name: "Reset Design" }).click()
   await expect(page.getByText("Customized")).toHaveCount(0)
 
   await waitForSaved(page)
@@ -157,7 +157,7 @@ test("uploads a profile photo as a compressed square JPEG", async ({
   await page
     .getByTestId("photo-input")
     .setInputFiles(path.join(import.meta.dirname, "fixtures/photo.png"))
-  await expect(page.getByRole("img", { name: "Profile photo" })).toBeVisible()
+  await expect(page.getByRole("img", { name: "Profile Photo" })).toBeVisible()
   await waitForSaved(page)
 
   const stored = (await readStoredResumes(page))[resume.id]
@@ -171,7 +171,7 @@ test("uploads a profile photo as a compressed square JPEG", async ({
   expect(size[0]).toBe(size[1])
   expect(size[0]).toBeLessThanOrEqual(400)
 
-  await page.getByRole("button", { name: "Remove photo" }).click()
+  await page.getByRole("button", { name: "Remove Photo" }).click()
   await waitForSaved(page)
   expect((await readStoredResumes(page))[resume.id].photo).toBe("")
 })
@@ -183,7 +183,7 @@ test("preview updates its page count as content grows", async ({ page }) => {
   await waitForPreview(page)
   await expect(page.getByTestId("page-count")).toHaveText("1 page")
 
-  await page.getByRole("button", { name: "Professional summary" }).click()
+  await page.getByRole("button", { name: "Professional Summary" }).click()
   const longText = Array.from(
     { length: 60 },
     (_, i) => `Sentence number ${i + 1} adds more length to the summary.`

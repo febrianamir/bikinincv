@@ -80,7 +80,8 @@ test("language toggle switches the interface and is remembered", async ({
   )
   await expect(page.locator("html")).toHaveAttribute("lang", "en")
 
-  await page.getByRole("radio", { name: "Bahasa Indonesia" }).click()
+  await page.getByRole("combobox", { name: "Language" }).click()
+  await page.getByRole("option", { name: "Bahasa Indonesia" }).click()
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Bikin CV yang dilirik HR."
   )

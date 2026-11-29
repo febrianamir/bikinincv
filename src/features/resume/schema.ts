@@ -112,7 +112,9 @@ export const resumeDataSchema = z.object({
     style: visibility,
   }),
   resume_style: z.object({
-    font_family: z.enum(["Roboto", "Arial", "Times New Roman"]).catch("Roboto"),
+    font_family: z
+      .enum(["Roboto", "Inter", "Arial", "Times New Roman"])
+      .catch("Roboto"),
     heading_underline_type: z
       .enum(["solid", "dashed", "dotted"])
       .catch("solid"),

@@ -61,12 +61,12 @@ e2e/                 Playwright specs and helpers
 
 ### Data and storage
 
-| localStorage key          | Contents                                                 |
-| ------------------------- | -------------------------------------------------------- |
-| `bikinincv:v1`            | All CVs (`{ state: { resumes }, version }`)              |
-| `bikinincv:settings`      | UI language                                              |
-| `bikinincv:thumbnails`    | Small JPEG previews for the CV list (safe to delete)     |
-| `bikinincv:corrupt:*`     | Unreadable data moved aside on startup, kept for recovery |
+| localStorage key       | Contents                                                  |
+| ---------------------- | --------------------------------------------------------- |
+| `bikinincv:v1`         | All CVs (`{ state: { resumes }, version }`)               |
+| `bikinincv:settings`   | UI language                                               |
+| `bikinincv:thumbnails` | Small JPEG previews for the CV list (safe to delete)      |
+| `bikinincv:corrupt:*`  | Unreadable data moved aside on startup, kept for recovery |
 
 - Writes are debounced (300 ms) and flushed when the tab is hidden or closed.
 - Other open tabs reload when one tab saves.
@@ -80,9 +80,10 @@ e2e/                 Playwright specs and helpers
 - **Templates:** the five templates and the visual spec (sizes, spacing,
   colors) are ported from the original Chrome template, converted from CSS
   pixels to PDF points.
-- **Fonts:** embedded from `@fontsource`. "Arial" and "Times New Roman" use the
-  metric-compatible Arimo and Tinos. Each family falls back through its Latin
-  Extended and Vietnamese subsets, so names like "Łukasz" or "Nguyễn" render.
+- **Fonts:** embedded from `@fontsource`: Roboto, Inter, "Arial" and "Times
+  New Roman". The last two use the metric-compatible Arimo and Tinos. Each
+  family falls back through its Latin Extended and Vietnamese subsets, so names
+  like "Łukasz" or "Nguyễn" render.
 - **Page breaks:** a section title is kept on the same page as its first entry,
   so headings are never stranded. Two-column layouts continue both columns onto
   each new page.

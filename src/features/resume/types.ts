@@ -6,7 +6,7 @@ export type Locale = "id" | "en"
 export type HeaderLayoutMode = "2column-left" | "1column"
 export type DisplayType = "list" | "grid"
 export type UnderlineType = "solid" | "dashed" | "dotted"
-export type FontFamily = "Roboto" | "Arial" | "Times New Roman"
+export type FontFamily = "Roboto" | "Inter" | "Arial" | "Times New Roman"
 
 export type SectionId =
   "summary" | "skills" | "experience" | "education" | "language" | "certificate"

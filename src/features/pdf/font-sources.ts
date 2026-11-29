@@ -6,6 +6,7 @@ import type { FontFileKey, FontSources } from "./fonts"
 const files = import.meta.glob<string>(
   [
     "/node_modules/@fontsource/roboto/files/roboto-{latin,latin-ext,vietnamese}-{400,500,600,700}-{normal,italic}.woff",
+    "/node_modules/@fontsource/inter/files/inter-{latin,latin-ext,vietnamese}-{400,500,600,700}-{normal,italic}.woff",
     "/node_modules/@fontsource/arimo/files/arimo-{latin,latin-ext,vietnamese}-{400,500,600,700}-{normal,italic}.woff",
     "/node_modules/@fontsource/tinos/files/tinos-{latin,latin-ext,vietnamese}-{400,700}-{normal,italic}.woff",
   ],

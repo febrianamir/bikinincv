@@ -47,7 +47,7 @@ import {
 } from "./fields/basic"
 import { SectionBoard } from "./fields/SectionBoard"
 
-const FONTS: FontFamily[] = ["Roboto", "Arial", "Times New Roman"]
+const FONTS: FontFamily[] = ["Roboto", "Inter", "Arial", "Times New Roman"]
 
 export function DesignPanel({
   resume,

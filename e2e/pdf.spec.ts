@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises"
 import { expect, test } from "@playwright/test"
 
 import {
@@ -205,4 +206,27 @@ test("renders names outside basic Latin with embedded fonts", async ({
   await waitForPreview(page)
   const { pages } = await downloadPdf(page)
   expect(pages[0]).toContain("Łukasz Nguyễn")
+})
+
+test("the Inter font can be chosen and is embedded in the PDF", async ({
+  page,
+}) => {
+  const resume = makeResume({ sample: true, templateId: 1 }) // Roboto
+  await seedResumes(page, [resume])
+  await page.goto(`#/cv/${resume.id}`)
+  await waitForPreview(page)
+
+  await page.getByRole("tab", { name: "Design" }).click()
+  await page.getByRole("combobox", { name: "Font" }).click()
+  await page.getByRole("option", { name: "Inter" }).click()
+  await expect(page.getByRole("combobox", { name: "Font" })).toHaveText("Inter")
+
+  const { download, pages } = await downloadPdf(page)
+  expect(pages[0]).toContain("Andi Pratama")
+  // Font names sit in uncompressed font dictionaries, e.g. "/ABCDEF+Inter-Regular".
+  const raw = (await readFile(await download.path())).toString("latin1")
+  const fonts = new Set(raw.match(/\/BaseFont\s*\/[A-Z]{6}\+[\w-]+/g))
+  const names = [...fonts].join(" ")
+  expect(names).toMatch(/\+Inter/)
+  expect(names).not.toMatch(/\+Roboto/)
 })

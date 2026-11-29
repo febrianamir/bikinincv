@@ -14,7 +14,7 @@ export const FONT_SUBSETS = ["latin", "latin-ext", "vietnamese"] as const
 type Subset = (typeof FONT_SUBSETS)[number]
 type Weight = 400 | 500 | 600 | 700
 type Style = "normal" | "italic"
-type FontKey = "roboto" | "arimo" | "tinos"
+type FontKey = "roboto" | "inter" | "arimo" | "tinos"
 
 export type FontFileKey = `${FontKey}-${Subset}-${Weight}-${Style}`
 export type FontSources = Partial<Record<FontFileKey, string>>
@@ -22,6 +22,7 @@ export type FontSources = Partial<Record<FontFileKey, string>>
 const FAMILIES: Record<FontKey, { name: string; weights: readonly Weight[] }> =
   {
     roboto: { name: "Roboto", weights: [400, 500, 600, 700] },
+    inter: { name: "Inter", weights: [400, 500, 600, 700] },
     arimo: { name: "Arimo", weights: [400, 500, 600, 700] },
     // Tinos ships only regular and bold; medium/semibold use bold.
     tinos: { name: "Tinos", weights: [400, 700] },
@@ -34,6 +35,7 @@ const chain = (key: FontKey) => FONT_SUBSETS.map((s) => familyName(key, s))
 
 export const PDF_FONT_FAMILY: Record<FontFamily, string[]> = {
   Roboto: chain("roboto"),
+  Inter: chain("inter"),
   Arial: chain("arimo"),
   "Times New Roman": chain("tinos"),
 }

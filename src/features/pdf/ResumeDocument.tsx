@@ -428,14 +428,11 @@ function ItemHead({
 }) {
   return (
     <View wrap={false} style={{ marginTop }}>
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          columnGap: px(15),
-        }}
-      >
-        <View style={{ flexShrink: 1 }}>{left}</View>
+      <View style={{ flexDirection: "row", columnGap: px(15) }}>
+        {/* flex: 1, not flexShrink: 1. With an auto basis react-pdf sizes the
+            title from its one-line width and never re-wraps it, so a long
+            title would run under the date. */}
+        <View style={{ flex: 1 }}>{left}</View>
         {right ? (
           <Text
             style={{
@@ -654,8 +651,14 @@ function CertificateSection({
   const entries = items.flatMap((x, i) => {
     const href = normalizeUrl(x.url)
     const name = href ? (
+      // The icon sits on the name's last line, so it stays next to the
+      // text when a long name wraps.
       <View
-        style={{ flexDirection: "row", alignItems: "center", columnGap: px(4) }}
+        style={{
+          flexDirection: "row",
+          alignItems: "flex-end",
+          columnGap: px(4),
+        }}
       >
         <Link
           src={href}
@@ -667,7 +670,9 @@ function CertificateSection({
         >
           {x.name}
         </Link>
-        <PdfIcon name="arrow-up-right" size={px(12)} color={TERTIARY} />
+        <View style={{ marginBottom: (BASE_SIZE * LINE_HEIGHT - px(12)) / 2 }}>
+          <PdfIcon name="arrow-up-right" size={px(12)} color={TERTIARY} />
+        </View>
       </View>
     ) : (
       <Text style={{ color: theme.title, fontWeight: 500 }}>{x.name}</Text>

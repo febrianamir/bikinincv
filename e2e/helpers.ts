@@ -109,6 +109,38 @@ export async function pdfPages(path: string): Promise<string[]> {
   return pages
 }
 
+export interface PdfTextItem {
+  str: string
+  x: number
+  y: number
+  width: number
+}
+
+/** Positioned text runs on one page of a PDF, for layout checks. */
+export async function pdfTextItems(
+  path: string,
+  pageNumber = 1
+): Promise<PdfTextItem[]> {
+  const data = new Uint8Array(await readFile(path))
+  const task = getDocument({ data, useSystemFonts: false })
+  const doc = await task.promise
+  const content = await (await doc.getPage(pageNumber)).getTextContent()
+  const items = content.items.flatMap((item) =>
+    "str" in item && item.str.trim()
+      ? [
+          {
+            str: item.str,
+            x: item.transform[4],
+            y: item.transform[5],
+            width: item.width,
+          },
+        ]
+      : []
+  )
+  await task.destroy()
+  return items
+}
+
 export async function downloadPdf(
   page: Page
 ): Promise<{ download: Download; pages: string[] }> {

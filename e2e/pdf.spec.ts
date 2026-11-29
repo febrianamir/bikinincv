@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test"
 
 import {
   downloadPdf,
+  pdfTextItems,
   makeResume,
   seedResumes,
   useLocale,
@@ -117,6 +118,62 @@ test("a section ending near the page bottom stays on its page", async ({
   const { pages } = await downloadPdf(page)
   expect(pages[0]).toContain("EXPERIENCE")
   expect(pages[0]).toContain("Bullet point number 24 ")
+})
+
+test("long item titles wrap instead of overlapping the date", async ({
+  page,
+}) => {
+  const resume = makeResume({
+    sample: true,
+    templateId: 1, // sidebar on the left, so the main column is narrow
+    edit: (data) => {
+      Object.assign(data.education.educations[0], {
+        institution: "PT Dumbways Indonesia Teknologi (dumbways.id)",
+        degree: "",
+        field: "Fullstack JavaScript Bootcamp",
+        start_date: "06/2021",
+        end_date: "08/2021",
+        is_current: false,
+      })
+      data.experience.experiences[0].position =
+        "Senior Operations and Administration Coordinator for Eastern Indonesia Branches"
+      Object.assign(data.certificate.certificates[0], {
+        name: "Certified Office Administration and Records Management Professional Training",
+        start_date: "05/2020",
+        url: "example.com/cert",
+      })
+    },
+  })
+  await seedResumes(page, [resume])
+  await page.goto(`#/cv/${resume.id}`)
+  await waitForPreview(page)
+
+  const { download, pages } = await downloadPdf(page)
+  for (const title of [
+    "PT Dumbways Indonesia Teknologi (dumbways.id) - Fullstack JavaScript Bootcamp",
+    "Senior Operations and Administration Coordinator for Eastern Indonesia Branches",
+    "Certified Office Administration and Records Management Professional Training",
+  ])
+    expect(pages.join(" ")).toContain(title)
+
+  const items = await pdfTextItems(await download.path())
+  for (const date of [
+    "06/2021 - 08/2021",
+    "09/2022 - Present",
+    "05/2020 - Present",
+  ]) {
+    const dateItem = items.find((i) => i.str === date)
+    expect(dateItem, date).toBeDefined()
+    // Text on the date's line must end before the date starts.
+    const sameLine = items.filter(
+      (i) => i !== dateItem && Math.abs(i.y - dateItem!.y) < 1
+    )
+    expect(sameLine.length, date).toBeGreaterThan(0)
+    for (const i of sameLine)
+      expect(i.x + i.width, `"${i.str}" vs ${date}`).toBeLessThanOrEqual(
+        dateItem!.x
+      )
+  }
 })
 
 test("hidden sections are left out of the PDF", async ({ page }) => {

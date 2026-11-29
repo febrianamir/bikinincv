@@ -718,10 +718,10 @@ function Watermark({
       }}
     >
       <Link
-        src="https://bikinincv.com"
+        src="https://febrianamir.com"
         style={{ color, textDecoration: "none", fontSize: px(14) }}
       >
-        bikinincv.com
+        febrianamir.com
       </Link>
       <View
         style={{ flexDirection: "row", alignItems: "center", columnGap: px(4) }}

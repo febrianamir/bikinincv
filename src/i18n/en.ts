@@ -305,7 +305,7 @@ export const en = {
     display: "Display Options",
     contactIcons: "Contact Icons",
     watermark: "BikininCV Footer",
-    watermarkHint: "Adds a small bikinincv.com footer to each page.",
+    watermarkHint: "Adds a small footer to each page.",
     skillsDisplay: "Skills Display",
     languagesDisplay: "Languages Display",
     list: "List",

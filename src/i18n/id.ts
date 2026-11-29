@@ -310,7 +310,7 @@ export const id: Dictionary = {
     display: "Opsi Tampilan",
     contactIcons: "Ikon Kontak",
     watermark: "Footer BikininCV",
-    watermarkHint: "Menambahkan footer kecil bikinincv.com di setiap halaman.",
+    watermarkHint: "Menambahkan footer kecil di setiap halaman.",
     skillsDisplay: "Tampilan Keahlian",
     languagesDisplay: "Tampilan Bahasa",
     list: "Daftar",

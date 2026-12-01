@@ -339,6 +339,21 @@ export const id: Dictionary = {
     reload: "Muat ulang",
     details: "Detail galat",
   },
+  install: {
+    button: "Pasang aplikasi",
+    done: "BikininCV sudah terpasang. Buka dari daftar aplikasimu.",
+    title: "Pasang BikininCV",
+    body: "Terbuka seperti aplikasi lain dan bisa dipakai tanpa internet. CV kamu tetap di perangkat ini.",
+    iosSteps: [
+      "Ketuk Bagikan {icon} di bilah browser. Di iOS terbaru, buka menu ⋯ dulu.",
+      "Pilih Tambah ke Layar Utama.",
+      "Ketuk Tambah.",
+    ],
+    macSteps: [
+      "Di bilah menu, pilih Arsip (File), lalu Tambahkan ke Dock.",
+      "Klik Tambahkan.",
+    ],
+  },
   update: {
     ready: "Versi baru BikininCV sudah siap",
     reload: "Muat ulang",

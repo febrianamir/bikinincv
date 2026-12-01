@@ -8,6 +8,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { InstallAppButton } from "@/components/InstallAppButton"
 import { Button } from "@/components/ui/button"
 import { createEmptyResumeData } from "@/features/resume/defaults"
 import { withSampleContent } from "@/features/resume/sample"
@@ -75,7 +76,12 @@ export function LandingPage() {
                 {l.ctaSecondary}
               </Button>
             </div>
-            <p className="text-sm text-muted-foreground">{l.reassurance}</p>
+            {/* The install link sits with the reassurance, not with the two
+                calls to action. It is absent inside the installed app. */}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <p className="text-sm text-muted-foreground">{l.reassurance}</p>
+              <InstallAppButton />
+            </div>
           </div>
           <HeroEditor
             draft={draft}

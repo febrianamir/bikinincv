@@ -334,6 +334,18 @@ export const en = {
     reload: "Reload page",
     details: "Error details",
   },
+  install: {
+    button: "Install app",
+    done: "BikininCV is installed. Open it from your apps.",
+    title: "Install BikininCV",
+    body: "It opens like any other app and works offline. Your CVs stay on this device.",
+    iosSteps: [
+      "Tap Share {icon} in the browser bar. On newer iOS, open the ⋯ menu first.",
+      "Choose Add to Home Screen.",
+      "Tap Add.",
+    ],
+    macSteps: ["In the menu bar, choose File, then Add to Dock.", "Click Add."],
+  },
   update: {
     ready: "A new version of BikininCV is ready",
     reload: "Reload",

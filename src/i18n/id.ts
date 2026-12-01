@@ -339,6 +339,10 @@ export const id: Dictionary = {
     reload: "Muat ulang",
     details: "Detail galat",
   },
+  update: {
+    ready: "Versi baru BikininCV sudah siap",
+    reload: "Muat ulang",
+  },
   time: {
     justNow: "baru saja",
   },

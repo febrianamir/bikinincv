@@ -18,6 +18,7 @@ source code; lint and the dev server ignore any leftover `bikinincv/` folder.
 - zustand (with `persist`) for state in `localStorage`, zod to validate stored
   data and imported backups, immer for edits
 - dnd-kit for reordering items and sections
+- vite-plugin-pwa (Workbox) makes it installable and usable offline
 - Playwright for end-to-end tests
 
 ## Commands
@@ -45,6 +46,24 @@ server-side rendering or rewrite rules:
 - routes use the URL hash (`/#/cv/…`)
 - asset paths are relative (`base: "./"`), so the site also works from a
   subfolder
+
+### Installable app (PWA)
+
+The build includes `manifest.webmanifest` and a service worker, `sw.js`. Both
+use relative URLs, so the installed app is scoped to the folder `dist/` is
+served from. If you serve it at `/tools/bikinincv/`, it controls only that
+folder. Other pages on the same site are not cached or intercepted.
+
+- The first visit caches the whole app in the background (about 7.5 MB,
+  including PDF fonts and template thumbnails). After that, the app works
+  offline, PDF download included. `og.jpg` is not cached.
+- When a new build is deployed, open tabs show a "new version" toast. The new
+  code loads only when the visitor clicks Reload, so an open editor is never
+  swapped mid-edit.
+- Serve over HTTPS (localhost is fine for testing). Upload `sw.js` with the rest
+  of `dist/`, and don't give it a long `Cache-Control` max-age.
+- Icons are in `public/` (`pwa-*.png`, `maskable-icon-512x512.png`,
+  `apple-touch-icon-180x180.png`), drawn from `favicon.svg`.
 
 ## How it's organized
 

@@ -334,6 +334,10 @@ export const en = {
     reload: "Reload page",
     details: "Error details",
   },
+  update: {
+    ready: "A new version of BikininCV is ready",
+    reload: "Reload",
+  },
   time: {
     justNow: "just now",
   },

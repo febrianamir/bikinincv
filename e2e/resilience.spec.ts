@@ -21,8 +21,14 @@ test("a failed editor download shows a recovery screen, not a blank page", async
     blocked++
     return route.abort("failed")
   })
+  // Counted as document requests: in Firefox the reload can start before the
+  // first page's load event fires (while the service worker's register
+  // script is still downloading), so load events would undercount.
   const loads: string[] = []
-  page.on("load", () => loads.push(page.url()))
+  page.on("request", (r) => {
+    if (r.isNavigationRequest() && r.frame() === page.mainFrame())
+      loads.push(r.url())
+  })
 
   await page.goto(`#/cv/${resume.id}`)
 

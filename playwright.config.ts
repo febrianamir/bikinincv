@@ -16,6 +16,9 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}/`,
     trace: "on-first-retry",
     acceptDownloads: true,
+    // The offline cache downloads the whole app (~7.5 MB) in the background.
+    // Tests that don't need it skip it; e2e/pwa.spec.ts turns it back on.
+    serviceWorkers: "block",
   },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },

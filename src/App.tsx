@@ -6,6 +6,7 @@ import { SiteLayout } from "@/components/SiteLayout"
 import { Spinner } from "@/components/ui/spinner"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { UpdatePrompt } from "@/components/UpdatePrompt"
 import { useDocumentLocale } from "@/i18n"
 import { LandingPage } from "@/pages/LandingPage"
 import { PrivacyPage, TermsPage } from "@/pages/LegalPages"
@@ -90,6 +91,7 @@ export function App() {
         <AppRoutes />
       </HashRouter>
       <Toaster position="bottom-center" />
+      <UpdatePrompt />
     </TooltipProvider>
   )
 }
